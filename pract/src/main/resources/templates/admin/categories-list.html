@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Категории</title>
+</head>
+<body>
+<h1>Категории кофе</h1>
+
+<a th:href="@{/admin/home}">Назад в админ-панель</a>
+<br/><br/>
+<a th:href="@{/admin/categories/new}">Добавить категорию</a>
+
+<table border="1">
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>Название</th>
+        <th>Действия</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="c : ${categories}">
+        <td th:text="${c.id}"></td>
+        <td th:text="${c.name}"></td>
+        <td>
+            <a th:href="@{'/admin/categories/' + ${c.id} + '/edit'}">Редактировать</a>
+            <form th:action="@{'/admin/categories/' + ${c.id} + '/delete'}"
+                  method="post" style="display:inline">
+                <button type="submit">Удалить</button>
+            </form>
+        </td>
+    </tr>
+    </tbody>
+</table>
+
+</body>
+</html>

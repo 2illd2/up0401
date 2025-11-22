@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Оформление заказа</title>
+</head>
+<body>
+<h1>Оформление заказа</h1>
+
+<p>
+    <a th:href="@{/user/cart}">Вернуться в корзину</a>
+</p>
+
+<p>Сумма заказа: <b th:text="${total}"></b> ₽</p>
+
+<form th:action="@{/user/checkout}" method="post">
+    <div>
+        <label>Адрес доставки (город, улица, дом, квартира):</label><br/>
+        <textarea name="address" rows="3" cols="40"
+                  th:text="${address}"></textarea>
+    </div>
+    <button type="submit">Подтвердить заказ</button>
+</form>
+
+</body>
+</html>

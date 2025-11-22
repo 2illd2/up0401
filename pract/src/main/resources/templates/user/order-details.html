@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Детали заказа</title>
+</head>
+<body>
+
+<h1>Детали заказа</h1>
+
+<p>
+    <a th:href="@{/user/home}">Главная</a> |
+    <a th:href="@{/user/products}">Каталог</a> |
+    <a th:href="@{/user/cart}">Корзина</a> |
+    <a th:href="@{/user/orders}">Мои заказы</a>
+</p>
+
+<h3>Информация</h3>
+<ul>
+    <li><b>ID:</b> <span th:text="${order.id}"></span></li>
+    <li><b>Дата:</b> <span th:text="${order.createdAt}"></span></li>
+    <li><b>Статус:</b> <span th:text="${order.status}"></span></li>
+    <li><b>Адрес:</b>
+        <span th:text="${order.address.street}"></span>
+    </li>
+    <li><b>Итого:</b> <span th:text="${order.totalPrice}"></span> ₽</li>
+</ul>
+
+<h3>Товары</h3>
+<table border="1">
+    <thead>
+    <tr>
+        <th>Название</th>
+        <th>Цена</th>
+        <th>Кол-во</th>
+        <th>Сумма</th>
+    </tr>
+    </thead>
+
+    <tbody>
+    <tr th:each="item : ${items}">
+        <td th:text="${item.product.name}"></td>
+        <td th:text="${item.pricePerUnit}"></td>
+        <td th:text="${item.quantity}"></td>
+        <td th:text="${item.pricePerUnit * item.quantity}"></td>
+    </tr>
+    </tbody>
+</table>
+
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Заказ</title>
+</head>
+<body>
+<h1>Заказ № <span th:text="${order.id}"></span></h1>
+
+<a th:href="@{/manager/orders}">Назад к заказам</a>
+
+<p>
+    Пользователь:
+    <span th:text="${order.user != null ? order.user.username : '-'}"></span>
+</p>
+<p>
+    Статус: <b th:text="${order.status}"></b>
+</p>
+<p>
+    Сумма: <b th:text="${order.totalPrice}"></b>
+</p>
+
+<h3>Изменить статус</h3>
+<form th:action="@{'/manager/orders/' + ${order.id} + '/status'}" method="post">
+    <select name="status">
+        <option value="NEW"          th:selected="${order.status == 'NEW'}">NEW</option>
+        <option value="IN_PROGRESS"  th:selected="${order.status == 'IN_PROGRESS'}">IN_PROGRESS</option>
+        <option value="DONE"         th:selected="${order.status == 'DONE'}">DONE</option>
+        <option value="CANCELLED"    th:selected="${order.status == 'CANCELLED'}">CANCELLED</option>
+    </select>
+    <button type="submit">Сохранить</button>
+</form>
+
+<h3>Товары в заказе</h3>
+<table border="1">
+    <thead>
+    <tr>
+        <th>Товар</th>
+        <th>Кол-во</th>
+        <th>Цена за шт.</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="item : ${items}">
+        <td th:text="${item.product.name}"></td>
+        <td th:text="${item.quantity}"></td>
+        <td th:text="${item.pricePerUnit}"></td>
+    </tr>
+    </tbody>
+</table>
+
+</body>
+</html>

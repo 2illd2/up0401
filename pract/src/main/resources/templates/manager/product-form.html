@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${product.id} == null ? 'Новый товар' : 'Редактирование товара'"></title>
+</head>
+<body>
+<h1 th:text="${product.id} == null ? 'Новый товар' : 'Редактирование товара'"></h1>
+
+<p>
+    <!-- назад к списку товаров менеджера -->
+    <a th:href="@{/manager/products}">Назад к списку товаров</a>
+</p>
+
+<form th:action="${product.id} == null ?
+                 @{/manager/products} :
+                 @{'/manager/products/' + ${product.id}}"
+      th:object="${product}"
+      method="post">
+
+    <!-- Название -->
+    <div>
+        <label>Название:<br>
+            <input type="text" th:field="*{name}">
+        </label>
+        <div th:if="${#fields.hasErrors('name')}"
+             th:errors="*{name}"></div>
+    </div>
+
+    <!-- Описание -->
+    <div>
+        <label>Описание:<br>
+            <textarea th:field="*{description}" rows="4" cols="40"></textarea>
+        </label>
+    </div>
+
+    <!-- Цена -->
+    <div>
+        <label>Цена:<br>
+            <input type="number" step="0.01" th:field="*{price}">
+        </label>
+        <div th:if="${#fields.hasErrors('price')}"
+             th:errors="*{price}"></div>
+    </div>
+
+    <!-- Остаток -->
+    <div>
+        <label>Остаток на складе:<br>
+            <input type="number" th:field="*{stock}">
+        </label>
+        <div th:if="${#fields.hasErrors('stock')}"
+             th:errors="*{stock}"></div>
+    </div>
+
+    <!-- Обжарка -->
+    <div>
+        <label>Степень обжарки:<br>
+            <input type="text" th:field="*{roastLevel}">
+        </label>
+    </div>
+
+    <!-- Страна происхождения -->
+    <div>
+        <label>Страна происхождения:<br>
+            <input type="text" th:field="*{originCountry}">
+        </label>
+    </div>
+
+    <!-- Категория -->
+    <div>
+        <label>Категория:<br>
+            <select th:field="*{category.id}">
+                <option value="" disabled
+                        th:selected="${product.category} == null">
+                    -- выберите категорию --
+                </option>
+                <option th:each="c : ${categories}"
+                        th:value="${c.id}"
+                        th:text="${c.name}">
+                </option>
+            </select>
+        </label>
+        <div th:if="${#fields.hasErrors('category')}"
+             th:errors="*{category}"></div>
+    </div>
+
+    <br>
+    <button type="submit">Сохранить</button>
+</form>
+
+</body>
+</html>

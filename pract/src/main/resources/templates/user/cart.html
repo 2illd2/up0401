@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Корзина</title>
+</head>
+<body>
+<h1>Корзина</h1>
+
+<p>
+    <a th:href="@{/user/home}">Главная</a> |
+    <a th:href="@{/user/products}">Каталог</a>
+</p>
+
+<table border="1">
+    <thead>
+    <tr>
+        <th>Товар</th>
+        <th>Цена</th>
+        <th>Кол-во</th>
+        <th>Сумма</th>
+        <th>Действия</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="item : ${cartItems}">
+        <td th:text="${item.product.name}"></td>
+        <td th:text="${item.product.price}"></td>
+        <td>
+            <form th:action="@{'/user/cart/update/' + ${item.product.id}}" method="post">
+                <input type="number" name="quantity" min="0" th:value="${item.quantity}"/>
+                <button type="submit">Изменить</button>
+            </form>
+        </td>
+        <td th:text="${item.totalPrice}"></td>
+        <td>
+            <form th:action="@{'/user/cart/remove/' + ${item.product.id}}" method="post">
+                <button type="submit">Удалить</button>
+            </form>
+        </td>
+    </tr>
+    </tbody>
+</table>
+
+<h3>Итого: <span th:text="${total}"></span> ₽</h3>
+
+<div th:if="${#lists.isEmpty(cartItems)}">
+    Корзина пуста.
+</div>
+
+<div th:if="${!#lists.isEmpty(cartItems)}">
+    <a th:href="@{/user/checkout}">Перейти к оформлению</a>
+</div>
+
+</body>
+</html>

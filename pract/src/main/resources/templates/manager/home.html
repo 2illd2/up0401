@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Кабинет менеджера</title>
+</head>
+<body>
+<h1>Кабинет менеджера</h1>
+
+<ul>
+    <li><a th:href="@{/manager/products}">Управление товарами</a></li>
+    <li><a th:href="@{/manager/orders}">Заказы клиентов</a></li>
+</ul>
+
+<a th:href="@{/user/home}">Посмотреть сайт как клиент</a>
+
+<form th:action="@{/logout}" method="post">
+    <button type="submit">Выйти</button>
+</form>
+</body>
+</html>

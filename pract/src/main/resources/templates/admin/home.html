@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Админ-панель</title>
+</head>
+<body>
+<h1>Админ-панель</h1>
+
+<ul>
+    <li><a th:href="@{/admin/users}">Пользователи</a></li>
+    <li><a th:href="@{/admin/categories}">Категории</a></li>
+</ul>
+
+<form th:action="@{/logout}" method="post">
+    <button type="submit">Выйти</button>
+</form>
+</body>
+</html>

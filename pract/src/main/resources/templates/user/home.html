@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Магазин кофе</title>
+</head>
+<body>
+<h1>Добро пожаловать в интернет-магазин кофе</h1>
+
+<p>
+    <a th:href="@{/user/products}">Каталог товаров</a> |
+    <a th:href="@{/user/cart}">Корзина</a> |
+    <a th:href="@{/user/orders}">Мои заказы</a>
+</p>
+
+<h2>Популярные товары</h2>
+
+<div th:each="p : ${products}">
+    <h3 th:text="${p.name}"></h3>
+    <p th:text="${p.description}"></p>
+    <p>Цена: <span th:text="${p.price}"></span> ₽</p>
+
+    <form th:action="@{'/user/cart/add/' + ${p.id}}" method="post">
+        <input type="number" name="quantity" value="1" min="1"/>
+        <button type="submit">В корзину</button>
+    </form>
+    <hr/>
+</div>
+
+<form th:action="@{/logout}" method="post">
+    <button type="submit">Выйти</button>
+</form>
+</body>
+</html>

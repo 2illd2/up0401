@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Мои заказы</title>
+</head>
+<body>
+<h1>Мои заказы</h1>
+
+<p>
+    <a th:href="@{/user/home}">Главная</a> |
+    <a th:href="@{/user/products}">Каталог</a> |
+    <a th:href="@{/user/cart}">Корзина</a>
+</p>
+
+<table border="1">
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>Дата</th>
+        <th>Статус</th>
+        <th>Сумма</th>
+        <th></th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="o : ${orders}">
+        <td th:text="${o.id}"></td>
+        <td th:text="${o.createdAt}"></td>
+        <td th:text="${o.status}"></td>
+        <td th:text="${o.totalPrice}"></td>
+        <td>
+            <a th:href="@{'/user/orders/' + ${o.id}}">Подробнее</a>
+        </td>
+    </tr>
+    </tbody>
+</table>
+
+<!-- сообщение, если заказов нет -->
+<div th:if="${#lists.isEmpty(orders)}">
+    У вас пока нет заказов.
+</div>
+
+</body>
+</html>

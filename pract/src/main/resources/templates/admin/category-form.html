@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Категория</title>
+</head>
+<body>
+<h1>Категория</h1>
+
+<a th:href="@{/admin/categories}">Назад к списку</a>
+
+<form th:action="${category.id == null} ? @{/admin/categories} : @{'/admin/categories/' + ${category.id}}"
+      th:object="${category}"
+      method="post">
+
+    <div>
+        <label>Название:</label>
+        <input type="text" th:field="*{name}"/>
+        <div th:if="${#fields.hasErrors('name')}" th:errors="*{name}" style="color:red"></div>
+    </div>
+
+    <button type="submit">Сохранить</button>
+</form>
+
+</body>
+</html>
